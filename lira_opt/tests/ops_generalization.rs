@@ -3,20 +3,20 @@ use lira::{Arch, Operation, Snippet, StatementSeq};
 #[test]
 fn round_trip() -> anyhow::Result<()> {
     let generic = "\
-1 8 a = get a;
-1 8 b = get b;
-1 1 c = op.g sgt a b;
-1 8 d = op.g select c a b;
-1 8 e = op add_8 a;
-1 8 f = op mystery_8 d b;
+8 a = get a
+8 b = get b
+1 c = op.g sgt a b
+8 d = op.g select c a b
+8 e = op add_8 a
+8 f = op mystery_8 d b
 ";
     let specialized = "\
-1 8 a = get a;
-1 8 b = get b;
-1 1 c = op sgt_8 a b;
-1 8 d = op select_8 c a b;
-1 8 e = op add_8 a;
-1 8 f = op mystery_8 d b;
+8 a = get a
+8 b = get b
+1 c = op sgt_8 a b
+8 d = op select_8 c a b
+8 e = op add_8 a
+8 f = op mystery_8 d b
 ";
 
     let mut arch = Arch::default();

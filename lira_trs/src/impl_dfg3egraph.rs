@@ -195,17 +195,17 @@ fn optimize(
 #[test]
 fn dfg3egraph_simple() {
     let input = "\
-1 64 a = get a;
-1 64 b = get b;
-1 64 val = op add_64 a b;
-1 = output _ val;
+64 a = get a
+64 b = get b
+64 val = op add_64 a b
+= output _ val
 ";
     // Variable renaming
     let expected = "\
-1 64 t0 = get a;
-1 64 t1 = get b;
-1 64 t2 = op add_64 t0 t1;
-1 = output _ t2;
+64 t0 = get a
+64 t1 = get b
+64 t2 = op add_64 t0 t1
+= output _ t2
 ";
 
     let ir = lira::StatementSeq::parse(input).unwrap();
@@ -216,18 +216,18 @@ fn dfg3egraph_simple() {
 #[test]
 fn dfg3egraph() {
     let input = "\
-1 64 a = get a;
-1 64 b = get b;
-1 64 add_a_b = op add_64 a b;
-1 64 sub_a_b = op sub_64 a b;
-1 64 val = op add_64 b sub_a_b;
-1 = output _ val;
+64 a = get a
+64 b = get b
+64 add_a_b = op add_64 a b
+64 sub_a_b = op sub_64 a b
+64 val = op add_64 b sub_a_b
+= output _ val
 ";
     // Optimize. Note, that commutativity is necessary
     let expected = "\
-1 64 t0 = get a;
-1 64 t1 = get b;
-1 = output _ t0;
+64 t0 = get a
+64 t1 = get b
+= output _ t0
 ";
 
     let ir = lira::StatementSeq::parse(input).unwrap();

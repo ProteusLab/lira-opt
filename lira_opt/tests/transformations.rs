@@ -50,22 +50,22 @@ fn test_(sa: &str, sb: &str, mgc: usize, eq: bool) -> anyhow::Result<()> {
 #[test]
 fn operations() -> anyhow::Result<()> {
     let snippet_a = "\
-1 64 a = input 0;
-1 64 b = input 1;
-1 64 add_a_b = op.g add a b;
-1 64 sub_a_b = op.g sub a b;
-1 64 val = op.g add b sub_a_b;
-1 = output _ val;
+64 a = input 0
+64 b = input 1
+64 add_a_b = op.g add a b
+64 sub_a_b = op.g sub a b
+64 val = op.g add b sub_a_b
+= output _ val
 ";
     let snippet_b = "\
-1 64 t0 = input 0;
-1 64 t1 = input 1;
-1 = output _ t0;
+64 t0 = input 0
+64 t1 = input 1
+= output _ t0
 ";
     let snippet_c = "\
-1 64 t0 = input 0;
-1 64 t1 = input 1;
-1 = output _ t1;
+64 t0 = input 0
+64 t1 = input 1
+= output _ t1
 ";
 
     test(snippet_a, snippet_b, 2, true)?;
@@ -130,22 +130,22 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "a",
             items: vec![
-                "1 64 a = input 0;\n1 = output _ a;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g add a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g sub a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g xor a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g orr a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 one = const 1;\n1 64 r = op.g mul a one;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 r = op.g and a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 r = op.g orr a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 na = op.g not a;\n1 64 r = op.g not na;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g and a b;\n1 64 r = op.g orr ab a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g orr a b;\n1 64 r = op.g and ab a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 1 c = input 2;\n1 64 r = op.g select c a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 1 one = const 1;\n1 64 r = op.g select one a b;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g lsl a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g lsr a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g asr a z;\n1 = output _ r;\n",
+                "64 a = input 0\n= output _ a\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g add a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g sub a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g xor a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g orr a z\n= output _ r\n",
+                "64 a = input 0\n64 one = const 1\n64 r = op.g mul a one\n= output _ r\n",
+                "64 a = input 0\n64 r = op.g and a a\n= output _ r\n",
+                "64 a = input 0\n64 r = op.g orr a a\n= output _ r\n",
+                "64 a = input 0\n64 na = op.g not a\n64 r = op.g not na\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g and a b\n64 r = op.g orr ab a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g orr a b\n64 r = op.g and ab a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n1 c = input 2\n64 r = op.g select c a a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n1 one = const 1\n64 r = op.g select one a b\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g lsl a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g lsr a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g asr a z\n= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -156,14 +156,14 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "b",
             items: vec![
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 = output _ b;\n",
-                "1 64 b = input 1;\n1 64 z = const 0;\n1 64 r = op.g add b z;\n1 = output _ r;\n",
-                "1 64 b = input 1;\n1 64 z = const 0;\n1 64 r = op.g add z b;\n1 = output _ r;\n",
-                "1 64 b = input 1;\n1 64 z = const 0;\n1 64 r = op.g orr b z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 axb = op.g xor a b;\n1 64 r = op.g xor a axb;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g add a b;\n1 64 r = op.g sub ab a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g add b a;\n1 64 r = op.g sub ab a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 1 z = const 0;\n1 64 r = op.g select z a b;\n1 = output _ r;\n",
+                "64 a = input 0\n64 b = input 1\n= output _ b\n",
+                "64 b = input 1\n64 z = const 0\n64 r = op.g add b z\n= output _ r\n",
+                "64 b = input 1\n64 z = const 0\n64 r = op.g add z b\n= output _ r\n",
+                "64 b = input 1\n64 z = const 0\n64 r = op.g orr b z\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 axb = op.g xor a b\n64 r = op.g xor a axb\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g add a b\n64 r = op.g sub ab a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g add b a\n64 r = op.g sub ab a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n1 z = const 0\n64 r = op.g select z a b\n= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -174,12 +174,12 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "zero64",
             items: vec![
-                "1 64 z = const 0;\n1 = output _ z;\n",
-                "1 64 a = input 0;\n1 64 r = op.g xor a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 r = op.g sub a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g and a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 z = const 0;\n1 64 r = op.g mul a z;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 na = op.g not a;\n1 64 r = op.g and a na;\n1 = output _ r;\n",
+                "64 z = const 0\n= output _ z\n",
+                "64 a = input 0\n64 r = op.g xor a a\n= output _ r\n",
+                "64 a = input 0\n64 r = op.g sub a a\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g and a z\n= output _ r\n",
+                "64 a = input 0\n64 z = const 0\n64 r = op.g mul a z\n= output _ r\n",
+                "64 a = input 0\n64 na = op.g not a\n64 r = op.g and a na\n= output _ r\n",
                 //                 // scalable: a*(b+c+d) - (a*b + a*c + a*d)  ==  0
                 //                 // Path: distributivity of mul over add (twice), associativity
                 //                 // of add, then sub(x, x) → 0. ~10 operations on the LHS.
@@ -207,18 +207,18 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "a_minus_b",
             items: vec![
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 r = op.g sub a b;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 nb = op.g neg b;\n1 64 r = op.g add a nb;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 nb = op.g neg b;\n1 64 r = op.g add nb a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 z = const 0;\n1 64 a0 = op.g add a z;\n1 64 r = op.g sub a0 b;\n1 = output _ r;\n",
+                "64 a = input 0\n64 b = input 1\n64 r = op.g sub a b\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 nb = op.g neg b\n64 r = op.g add a nb\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 nb = op.g neg b\n64 r = op.g add nb a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 z = const 0\n64 a0 = op.g add a z\n64 r = op.g sub a0 b\n= output _ r\n",
                 // (a - a) + (a - b)
                 "\
-1 64 a  = input 0;
-1 64 b  = input 1;
-1 64 aa = op.g sub a a;
-1 64 ab = op.g sub a b;
-1 64 r  = op.g add aa ab;
-1 = output _ r;\n",
+64 a  = input 0
+64 b  = input 1
+64 aa = op.g sub a a
+64 ab = op.g sub a b
+64 r  = op.g add aa ab
+= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -229,11 +229,11 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "a_or_b",
             items: vec![
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 r = op.g orr a b;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 r = op.g orr b a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g orr a b;\n1 64 r = op.g orr ab a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 ab = op.g orr a b;\n1 64 r = op.g orr a ab;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 b = input 1;\n1 64 na = op.g not a;\n1 64 nb = op.g not b;\n1 64 nab = op.g and na nb;\n1 64 r = op.g not nab;\n1 = output _ r;\n",
+                "64 a = input 0\n64 b = input 1\n64 r = op.g orr a b\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 r = op.g orr b a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g orr a b\n64 r = op.g orr ab a\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 ab = op.g orr a b\n64 r = op.g orr a ab\n= output _ r\n",
+                "64 a = input 0\n64 b = input 1\n64 na = op.g not a\n64 nb = op.g not b\n64 nab = op.g and na nb\n64 r = op.g not nab\n= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -242,11 +242,11 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "false1",
             items: vec![
-                "1 1 z = const 0;\n1 = output _ z;\n",
-                "1 64 a = input 0;\n1 1  r = op.g ult a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g slt a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g ne a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g sub_u_overflow a a;\n1 = output _ r;\n",
+                "1 z = const 0\n= output _ z\n",
+                "64 a = input 0\n1  r = op.g ult a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g slt a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g ne a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g sub_u_overflow a a\n= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -255,11 +255,11 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "true1",
             items: vec![
-                "1 1 one = const 1;\n1 = output _ one;\n",
-                "1 64 a = input 0;\n1 1  r = op.g eq a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g ule a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g sle a a;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 1  r = op.g uge a a;\n1 = output _ r;\n",
+                "1 one = const 1\n= output _ one\n",
+                "64 a = input 0\n1  r = op.g eq a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g ule a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g sle a a\n= output _ r\n",
+                "64 a = input 0\n1  r = op.g uge a a\n= output _ r\n",
             ],
         },
         // -------------------------------------------------------------------
@@ -268,8 +268,8 @@ fn batches() -> Vec<Batch> {
         Batch {
             name: "all_ones64",
             items: vec![
-                "1 64 a = input 0;\n1 64 na = op.g not a;\n1 64 r = op.g orr a na;\n1 = output _ r;\n",
-                "1 64 a = input 0;\n1 64 na = op.g not a;\n1 64 r = op.g xor a na;\n1 = output _ r;\n",
+                "64 a = input 0\n64 na = op.g not a\n64 r = op.g orr a na\n= output _ r\n",
+                "64 a = input 0\n64 na = op.g not a\n64 r = op.g xor a na\n= output _ r\n",
             ],
         },
     ]

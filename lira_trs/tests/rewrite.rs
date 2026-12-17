@@ -6,18 +6,18 @@ use lira_trs::{dfg, theory::Lira};
 #[test]
 fn rewrite() {
     let text = "\
-1 64 a = get a;
-1 64 b = get b;
-1 64 add_a_b = op add.64 a b;
-1 64 sub_a_b = op sub.64 a b;
-1 64 val = op add.64 b sub_a_b;
-1 = output _ val;
+64 a = get a
+64 b = get b
+64 add_a_b = op add.64 a b
+64 sub_a_b = op sub.64 a b
+64 val = op add.64 b sub_a_b
+= output _ val
 ";
     // Optimize. Note, that commutativity is necessary
     let text_expected = "\
-1 64 t0 = get a;
-1 64 t1 = get b;
-1 = output _ t0;
+64 t0 = get a
+64 t1 = get b
+= output _ t0
 ";
 
     let ir = lira::StatementSeq::parse(text).unwrap();
